@@ -2,206 +2,110 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Design Tokens — Crimson + Electric (dual-tech) ────────────── */
 :root {
-  --color-primary:        #e11d3a;   /* crimson — brand / identity */
-  --color-primary-hover:  #c41730;
-  --color-data:           #22d3ee;   /* electric cyan — data / tech */
-  --color-data-hover:     #0891b2;
-  --color-bg-dark:        #070a0d;   /* cool near-black */
-  --color-bg-elevated:    #0b0f14;
-  --color-bg-card:        #0f1419;   /* slate charcoal */
-  --color-border:         #1b242e;   /* cool hairline */
-  --color-border-strong:  #283442;
-  --color-accent-blue:    #22d3ee;
-  --color-success:        #34d399;
-  --color-text-primary:   #f1f5f9;
-  --color-text-muted:     #7a8694;
+  color-scheme: dark;
+  --color-ground: #0d0c0d;
+  --color-surface: #171516;
+  --color-line: #2e2a2b;
+  --color-ink: #f4f1ee;
+  --color-muted: #aba5a4;
+  --color-faint: #7a7374;
+  --color-crimson: #cf2039;
+  --color-crimson-hover: #b3182f;
+  --color-crimson-text: #fa6b78;
 }
 
-/* ─── Base ───────────────────────────────────────────────────────── */
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    background-color: var(--color-bg-dark);
-    color: var(--color-text-primary);
-    font-family: var(--font-ibm), sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    @apply bg-ground font-sans text-ink antialiased;
   }
 
-  /* Grain texture overlay — adds depth and premium feel */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.028;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 128px 128px;
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
-  /* Custom scrollbar — crimson→cyan dual accent */
-  ::-webkit-scrollbar {
-    width: 5px;
+  p,
+  li {
+    text-wrap: pretty;
   }
-  ::-webkit-scrollbar-track {
-    background: var(--color-bg-dark);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, var(--color-primary), var(--color-data));
-    border-radius: 3px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, var(--color-primary-hover), var(--color-data-hover));
+
+  ::selection {
+    background: var(--color-crimson);
+    color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-data);
-    outline-offset: 2px;
-  }
-
-  /* Accessibility: honor reduced-motion globally */
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.001ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.001ms !important;
-      scroll-behavior: auto !important;
-    }
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
   }
 }
 
-/* ─── Utilities ─────────────────────────────────────────────────── */
-@layer utilities {
-  /* Radial dot grid — faint cyan (data-grid feel) */
-  .grid-pattern {
-    background-image: radial-gradient(
-      circle at 1px 1px,
-      rgba(34, 211, 238, 0.05) 1px,
-      transparent 0
-    );
-    background-size: 44px 44px;
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12;
   }
 
-  /* Line grid for sections — cool neutral */
-  .line-grid {
-    background-image:
-      linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
+  .heading {
+    @apply font-display text-5xl uppercase leading-[0.95] sm:text-6xl;
   }
 
-  /* Left accent border */
-  .border-accent-left {
-    border-left: 3px solid var(--color-primary);
+  .button {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded px-6 font-semibold transition duration-200 active:translate-y-px;
   }
 
-  /* Card glow on hover */
-  .card-glow {
-    transition: box-shadow 0.4s ease, border-color 0.4s ease;
-  }
-  .card-glow:hover {
-    box-shadow: 0 0 0 1px rgba(225, 29, 58, 0.3), 0 8px 32px rgba(225, 29, 58, 0.12);
-  }
-  .card-glow-blue:hover {
-    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.3), 0 8px 32px rgba(34, 211, 238, 0.12);
+  .button-primary {
+    @apply button bg-crimson text-ink hover:bg-crimson-hover;
   }
 
-  /* Metric value — monospace numbers */
-  .metric-value {
-    font-family: var(--font-mono), monospace;
-    @apply text-xl font-black tracking-tighter;
+  .button-quiet {
+    @apply button border border-faint hover:border-ink;
   }
 
-  /* Tech badge */
-  .tech-badge {
-    font-family: var(--font-mono), monospace;
-    @apply text-[9px] font-bold text-slate-500 bg-slate-500/10
-           px-2 py-0.5 rounded border border-slate-500/20 uppercase tracking-wider;
+  .text-link {
+    @apply inline-flex min-h-6 items-center gap-1.5 font-medium underline decoration-crimson-text decoration-2 underline-offset-4 transition-colors duration-200 hover:text-crimson-text;
+  }
+}
+
+/* One entrance, on the hero photo only. Text is never hidden while loading. */
+.hero-photo {
+  animation: settle 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.05);
+  }
+}
+
+/* Fade the photo into the page: top and bottom on phones, left and bottom on desktop. */
+.hero-mask {
+  mask-image: linear-gradient(transparent, black 18%, black 80%, transparent);
+}
+
+@media (min-width: 1024px) {
+  .hero-mask {
+    mask-image: linear-gradient(to right, transparent, black 38%),
+      linear-gradient(to top, transparent, black 22%);
+    mask-composite: intersect;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  /* Section label (small caps above headings) */
-  .section-label {
-    font-family: var(--font-mono), monospace;
-    @apply text-[10px] font-bold uppercase tracking-[0.2em];
-  }
-
-  /* Display text using Bebas Neue */
-  .font-display {
-    font-family: var(--font-bebas), sans-serif;
-  }
-
-  /* Animated gradient text — crimson → electric cyan */
-  .text-gradient {
-    background: linear-gradient(120deg, var(--color-primary) 30%, var(--color-data));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* Red glow effect */
-  .glow-red {
-    text-shadow: 0 0 40px rgba(225, 29, 58, 0.42);
-  }
-
-  /* Cyan glow effect — data accent */
-  .glow-cyan {
-    text-shadow: 0 0 40px rgba(34, 211, 238, 0.35);
-  }
-
-  /* Subtle underline animation */
-  .link-underline {
-    position: relative;
-  }
-  .link-underline::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 0;
-    height: 1px;
-    background: linear-gradient(90deg, var(--color-primary), var(--color-data));
-    transition: width 0.3s ease;
-  }
-  .link-underline:hover::after {
-    width: 100%;
-  }
-
-  /* Scan line animation */
-  @keyframes scan-line {
-    0% { transform: translateY(-100%); opacity: 0; }
-    5% { opacity: 1; }
-    95% { opacity: 1; }
-    100% { transform: translateY(100vh); opacity: 0; }
-  }
-
-  .scan-line::before {
-    content: '';
-    position: absolute;
-    left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.4), transparent);
-    animation: scan-line 8s linear infinite;
-    pointer-events: none;
-  }
-
-  /* Marquee container */
-  .marquee-track {
-    display: flex;
-    animation: marquee 22s linear infinite;
-  }
-
-  @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

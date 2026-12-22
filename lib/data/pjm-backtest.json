@@ -1,0 +1,458 @@
+[
+ {
+  "id": "nf",
+  "label": "None",
+  "seasons": [
+   {
+    "year": 2012,
+    "alerts": 24,
+    "caught": 5
+   },
+   {
+    "year": 2013,
+    "alerts": 26,
+    "caught": 5
+   },
+   {
+    "year": 2014,
+    "alerts": 25,
+    "caught": 5
+   },
+   {
+    "year": 2015,
+    "alerts": 24,
+    "caught": 5
+   },
+   {
+    "year": 2016,
+    "alerts": 31,
+    "caught": 5
+   },
+   {
+    "year": 2017,
+    "alerts": 23,
+    "caught": 5
+   },
+   {
+    "year": 2018,
+    "alerts": 24,
+    "caught": 5
+   },
+   {
+    "year": 2019,
+    "alerts": 30,
+    "caught": 5
+   },
+   {
+    "year": 2020,
+    "alerts": 32,
+    "caught": 5
+   },
+   {
+    "year": 2021,
+    "alerts": 27,
+    "caught": 5
+   },
+   {
+    "year": 2022,
+    "alerts": 24,
+    "caught": 5
+   },
+   {
+    "year": 2023,
+    "alerts": 34,
+    "caught": 5
+   },
+   {
+    "year": 2024,
+    "alerts": 23,
+    "caught": 5
+   },
+   {
+    "year": 2025,
+    "alerts": 27,
+    "caught": 5
+   }
+  ]
+ },
+ {
+  "id": "p80",
+  "label": "80th",
+  "seasons": [
+   {
+    "year": 2012,
+    "alerts": 13,
+    "caught": 5
+   },
+   {
+    "year": 2013,
+    "alerts": 11,
+    "caught": 5
+   },
+   {
+    "year": 2014,
+    "alerts": 10,
+    "caught": 5
+   },
+   {
+    "year": 2015,
+    "alerts": 16,
+    "caught": 5
+   },
+   {
+    "year": 2016,
+    "alerts": 19,
+    "caught": 5
+   },
+   {
+    "year": 2017,
+    "alerts": 11,
+    "caught": 5
+   },
+   {
+    "year": 2018,
+    "alerts": 13,
+    "caught": 5
+   },
+   {
+    "year": 2019,
+    "alerts": 16,
+    "caught": 5
+   },
+   {
+    "year": 2020,
+    "alerts": 18,
+    "caught": 5
+   },
+   {
+    "year": 2021,
+    "alerts": 17,
+    "caught": 5
+   },
+   {
+    "year": 2022,
+    "alerts": 16,
+    "caught": 5
+   },
+   {
+    "year": 2023,
+    "alerts": 13,
+    "caught": 5
+   },
+   {
+    "year": 2024,
+    "alerts": 16,
+    "caught": 5
+   },
+   {
+    "year": 2025,
+    "alerts": 15,
+    "caught": 5
+   }
+  ]
+ },
+ {
+  "id": "p85",
+  "label": "85th",
+  "seasons": [
+   {
+    "year": 2012,
+    "alerts": 12,
+    "caught": 5
+   },
+   {
+    "year": 2013,
+    "alerts": 10,
+    "caught": 5
+   },
+   {
+    "year": 2014,
+    "alerts": 9,
+    "caught": 5
+   },
+   {
+    "year": 2015,
+    "alerts": 14,
+    "caught": 5
+   },
+   {
+    "year": 2016,
+    "alerts": 19,
+    "caught": 5
+   },
+   {
+    "year": 2017,
+    "alerts": 10,
+    "caught": 5
+   },
+   {
+    "year": 2018,
+    "alerts": 12,
+    "caught": 5
+   },
+   {
+    "year": 2019,
+    "alerts": 14,
+    "caught": 5
+   },
+   {
+    "year": 2020,
+    "alerts": 15,
+    "caught": 5
+   },
+   {
+    "year": 2021,
+    "alerts": 16,
+    "caught": 5
+   },
+   {
+    "year": 2022,
+    "alerts": 15,
+    "caught": 5
+   },
+   {
+    "year": 2023,
+    "alerts": 9,
+    "caught": 5
+   },
+   {
+    "year": 2024,
+    "alerts": 16,
+    "caught": 5
+   },
+   {
+    "year": 2025,
+    "alerts": 14,
+    "caught": 5
+   }
+  ]
+ },
+ {
+  "id": "p90",
+  "label": "90th",
+  "seasons": [
+   {
+    "year": 2012,
+    "alerts": 10,
+    "caught": 5
+   },
+   {
+    "year": 2013,
+    "alerts": 6,
+    "caught": 5
+   },
+   {
+    "year": 2014,
+    "alerts": 3,
+    "caught": 3
+   },
+   {
+    "year": 2015,
+    "alerts": 11,
+    "caught": 5
+   },
+   {
+    "year": 2016,
+    "alerts": 14,
+    "caught": 5
+   },
+   {
+    "year": 2017,
+    "alerts": 8,
+    "caught": 5
+   },
+   {
+    "year": 2018,
+    "alerts": 12,
+    "caught": 5
+   },
+   {
+    "year": 2019,
+    "alerts": 13,
+    "caught": 5
+   },
+   {
+    "year": 2020,
+    "alerts": 13,
+    "caught": 5
+   },
+   {
+    "year": 2021,
+    "alerts": 16,
+    "caught": 5
+   },
+   {
+    "year": 2022,
+    "alerts": 10,
+    "caught": 5
+   },
+   {
+    "year": 2023,
+    "alerts": 7,
+    "caught": 5
+   },
+   {
+    "year": 2024,
+    "alerts": 14,
+    "caught": 5
+   },
+   {
+    "year": 2025,
+    "alerts": 14,
+    "caught": 5
+   }
+  ]
+ },
+ {
+  "id": "p95",
+  "label": "95th",
+  "seasons": [
+   {
+    "year": 2012,
+    "alerts": 10,
+    "caught": 5
+   },
+   {
+    "year": 2013,
+    "alerts": 5,
+    "caught": 5
+   },
+   {
+    "year": 2014,
+    "alerts": 0,
+    "caught": 0
+   },
+   {
+    "year": 2015,
+    "alerts": 3,
+    "caught": 3
+   },
+   {
+    "year": 2016,
+    "alerts": 5,
+    "caught": 4
+   },
+   {
+    "year": 2017,
+    "alerts": 4,
+    "caught": 4
+   },
+   {
+    "year": 2018,
+    "alerts": 11,
+    "caught": 5
+   },
+   {
+    "year": 2019,
+    "alerts": 5,
+    "caught": 3
+   },
+   {
+    "year": 2020,
+    "alerts": 8,
+    "caught": 4
+   },
+   {
+    "year": 2021,
+    "alerts": 12,
+    "caught": 5
+   },
+   {
+    "year": 2022,
+    "alerts": 8,
+    "caught": 5
+   },
+   {
+    "year": 2023,
+    "alerts": 5,
+    "caught": 4
+   },
+   {
+    "year": 2024,
+    "alerts": 13,
+    "caught": 5
+   },
+   {
+    "year": 2025,
+    "alerts": 12,
+    "caught": 5
+   }
+  ]
+ },
+ {
+  "id": "p97",
+  "label": "97th",
+  "seasons": [
+   {
+    "year": 2012,
+    "alerts": 8,
+    "caught": 5
+   },
+   {
+    "year": 2013,
+    "alerts": 5,
+    "caught": 5
+   },
+   {
+    "year": 2014,
+    "alerts": 0,
+    "caught": 0
+   },
+   {
+    "year": 2015,
+    "alerts": 0,
+    "caught": 0
+   },
+   {
+    "year": 2016,
+    "alerts": 3,
+    "caught": 3
+   },
+   {
+    "year": 2017,
+    "alerts": 1,
+    "caught": 1
+   },
+   {
+    "year": 2018,
+    "alerts": 9,
+    "caught": 5
+   },
+   {
+    "year": 2019,
+    "alerts": 2,
+    "caught": 2
+   },
+   {
+    "year": 2020,
+    "alerts": 2,
+    "caught": 2
+   },
+   {
+    "year": 2021,
+    "alerts": 9,
+    "caught": 5
+   },
+   {
+    "year": 2022,
+    "alerts": 4,
+    "caught": 4
+   },
+   {
+    "year": 2023,
+    "alerts": 4,
+    "caught": 3
+   },
+   {
+    "year": 2024,
+    "alerts": 11,
+    "caught": 5
+   },
+   {
+    "year": 2025,
+    "alerts": 11,
+    "caught": 5
+   }
+  ]
+ }
+]

@@ -1,41 +1,36 @@
 const securityHeaders = [
-  { key: 'X-Frame-Options',       value: 'DENY' },
+  { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
-  { key: 'Referrer-Policy',        value: 'strict-origin-when-cross-origin' },
-  { key: 'Permissions-Policy',     value: 'camera=(), microphone=(), geolocation=()' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
   {
     key: 'Content-Security-Policy',
     value: [
       "default-src 'self'",
       "script-src 'self' 'unsafe-inline'",
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-      "font-src 'self' https://fonts.gstatic.com",
-      "img-src 'self' data: blob: https://lh3.googleusercontent.com",
+      "style-src 'self' 'unsafe-inline'",
+      "font-src 'self'",
+      "img-src 'self' data:",
       "connect-src 'self'",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
       "frame-ancestors 'none'",
     ].join('; '),
   },
 ]
 
 const nextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'lh3.googleusercontent.com',
-        pathname: '/proxy/**',
-      },
-    ],
-  },
+  poweredByHeader: false,
+  images: { formats: ['image/avif', 'image/webp'] },
   async headers() {
-    // Only apply security headers in production — dev mode uses eval() for HMR
+    // Dev mode needs eval() for hot reload, so headers are production-only.
     if (process.env.NODE_ENV !== 'production') return []
-    return [
-      {
-        source: '/(.*)',
-        headers: securityHeaders,
-      },
-    ]
+    return [{ source: '/(.*)', headers: securityHeaders }]
+  },
+  async redirects() {
+    // The old resume URL may still be linked from applications.
+    return [{ source: '/projects/resume.pdf', destination: '/resume.pdf', permanent: true }]
   },
 }
 

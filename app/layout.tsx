@@ -1,61 +1,59 @@
-import type { Metadata } from 'next'
-import { Bebas_Neue, IBM_Plex_Sans, JetBrains_Mono } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Bebas_Neue, IBM_Plex_Sans } from 'next/font/google'
+import type { ReactNode } from 'react'
+import Contact from './components/Contact'
+import Nav from './components/Nav'
+import { contact, description, siteUrl } from '@/lib/site'
 import './globals.css'
 
-const bebasNeue = Bebas_Neue({
+const display = Bebas_Neue({ subsets: ['latin'], weight: '400', variable: '--font-display' })
+const body = IBM_Plex_Sans({
   subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-bebas',
-  display: 'swap',
-})
-
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-ibm',
-  display: 'swap',
-})
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '700', '800'],
-  variable: '--font-mono',
-  display: 'swap',
+  weight: ['400', '500', '600'],
+  variable: '--font-body',
 })
 
 export const metadata: Metadata = {
-  title: "N'Famara Dabo | AI Engineer & Student Athlete",
-  description:
-    "Portfolio of N'Famara Dabo — CS & Economics @ Brown University, Division I Student-Athlete, AI/ML Engineer, and Data Scientist.",
-  keywords: [
-    "N'Famara Dabo",
-    'Brown University',
-    'AI Engineer',
-    'Data Science',
-    'Machine Learning',
-    'Student Athlete',
-    'Portfolio',
-  ],
-  authors: [{ name: "N'Famara Dabo" }],
-  openGraph: {
-    title: "N'Famara Dabo | AI Engineer & Student Athlete",
-    description:
-      'CS & Economics @ Brown University. Division I Athlete. Building intelligent systems with athletic precision.',
-    type: 'website',
+  metadataBase: siteUrl,
+  title: {
+    default: 'N’Famara Dabo, machine learning and data engineer',
+    template: '%s | N’Famara Dabo',
   },
+  description,
+  alternates: { canonical: './' },
+  openGraph: { type: 'website', siteName: 'N’Famara Dabo', url: './' },
+  twitter: { card: 'summary_large_image' },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const viewport: Viewport = { themeColor: '#0d0c0d' }
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'N’Famara Dabo',
+  url: siteUrl.href,
+  description,
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Brown University' },
+  sameAs: [contact.github, contact.linkedin],
+}
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark">
-      <body
-        className={`${bebasNeue.variable} ${ibmPlexSans.variable} ${jetbrainsMono.variable} font-ibm bg-bg-dark text-slate-100 antialiased`}
-      >
-        {children}
+    <html lang="en" className={`${display.variable} ${body.variable}`} data-scroll-behavior="smooth">
+      <body>
+        <a
+          href="#main"
+          className="sr-only z-30 rounded bg-ink px-4 py-3 font-semibold text-ground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Skip to content
+        </a>
+        <Nav />
+        <main id="main">{children}</main>
+        <Contact />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+        />
       </body>
     </html>
   )

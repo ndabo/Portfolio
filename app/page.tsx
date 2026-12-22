@@ -1,21 +1,17 @@
-import Navbar from './components/nav/Navbar'
-import Hero from './components/hero/Hero'
-import ProjectsGrid from './components/projects/ProjectsGrid'
-import AthleticsSection from './components/athletics/AthleticsSection'
-import SkillsSection from './components/skills/SkillsSection'
-import ContactSection from './components/contact/ContactSection'
-import ScrollProgress from './components/ui/ScrollProgress'
+import Basketball from './components/Basketball'
+import Experience from './components/Experience'
+import Hero from './components/Hero'
+import MoreProjects from './components/MoreProjects'
+import Work from './components/Work'
 
 export default function Home() {
   return (
     <>
-      <ScrollProgress />
-      <Navbar />
       <Hero />
-      <ProjectsGrid />
-      <AthleticsSection />
-      <SkillsSection />
-      <ContactSection />
+      <Work />
+      <MoreProjects />
+      <Experience />
+      <Basketball />
     </>
   )
 }
